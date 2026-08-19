@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses</title>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Students</a> | <a href="courses.html">Courses</a>
+    </nav>
+    <form onsubmit="addCourse(event)">
+    <label>Class ID:</label>
+    <input id="classId" required>
+
+    <label>Class Name:</label>
+    <input id="className" required>
+
+    <button type="submit">Add Course</button>
+    </form>
+    <h2>Courses List</h2>
+
+<table border="1" cellpadding="8" id="coursesTable">
+    <thead>
+        <tr>
+            <th>Class ID</th>
+            <th>Class Name</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="coursesBody">
+        <!-- Rows will be inserted here -->
+    </tbody>
+</table>
+<script src="script.js"></script>
+</body>
+</html>
