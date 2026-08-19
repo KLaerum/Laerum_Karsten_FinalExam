@@ -108,7 +108,6 @@ app.post("/add-course", (req, res) => {
 
     res.json({ message: "Course added successfully" });
 });
-const fs = require("fs");
 
 app.get("/courses", (req, res) => {
     const courses = JSON.parse(fs.readFileSync("courses.json"));
@@ -128,6 +127,33 @@ app.delete("/delete-course/:classId", (req, res) => {
     fs.writeFileSync("courses.json", JSON.stringify(updated, null, 2));
 
     res.json({ message: "Course deleted successfully" });
+});
+app.post("/enroll", (req, res) => {
+    const { studentId, classId } = req.body;
+
+    const enrollments = JSON.parse(fs.readFileSync("enrollments.json"));
+    enrollments.push({ studentId, classId });
+
+    fs.writeFileSync("enrollments.json", JSON.stringify(enrollments, null, 2));
+
+    res.json({ message: "Student enrolled successfully!" });
+});
+app.get("/students", async (req, res) => {
+    const students = await loadStudents();
+    res.json(students);
+});
+app.get("/enrollments/:classId", async (req, res) => {
+    const classId = req.params.classId;
+
+    const enrollments = JSON.parse(fs.readFileSync("enrollments.json"));
+    const students = await loadStudents();
+
+    const enrolledStudents = enrollments
+        .filter(e => e.classId === classId)
+        .map(e => students.find(s => s.id === e.studentId))
+        .filter(s => s); // remove nulls
+
+    res.json(enrolledStudents);
 });
 
 // Start the server

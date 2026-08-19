@@ -201,6 +201,105 @@ async function deleteCourse(classId) {
         alert("Error deleting course.");
     }
 }
+async function loadStudentsDropdown() {
+    const response = await fetch("http://localhost:3000/students");
+    const students = await response.json();
 
-window.onload = loadCourses;
+    const studentSelect = document.getElementById("studentSelect");
+    studentSelect.innerHTML = '<option value="">-- Select Student --</option>';
+
+    students.forEach(s => {
+        const option = document.createElement("option");
+        option.value = s.id;
+        option.textContent = `${s.name} (${s.id})`;
+        studentSelect.appendChild(option);
+    });
+}
+async function loadCoursesDropdown() {
+    const response = await fetch("http://localhost:3000/courses");
+    const courses = await response.json();
+
+    const courseSelect = document.getElementById("courseSelect");
+    courseSelect.innerHTML = '<option value="">-- Select Course --</option>';
+
+    courses.forEach(c => {
+        const option = document.createElement("option");
+        option.value = c.classId;
+        option.textContent = `${c.className} (${c.classId})`;
+        courseSelect.appendChild(option);
+    });
+}
+async function enrollStudent() {
+    const studentId = document.getElementById("studentSelect").value;
+    const classId = document.getElementById("courseSelect").value;
+
+    if (!studentId || !classId) {
+        alert("Please select both a student and a course.");
+        return;
+    }
+
+    const response = await fetch("http://localhost:3000/enroll", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ studentId, classId })
+    });
+
+    const result = await response.json();
+    alert(result.message);
+}
+async function loadListCourseDropdown() {
+    const response = await fetch("http://localhost:3000/courses");
+    const courses = await response.json();
+
+    const select = document.getElementById("listCourseSelect");
+    select.innerHTML = '<option value="">-- Select Course --</option>';
+
+    courses.forEach(c => {
+        const option = document.createElement("option");
+        option.value = c.classId;
+        option.textContent = `${c.className} (${c.classId})`;
+        select.appendChild(option);
+    });
+}
+async function listStudentsInCourse() {
+    const classId = document.getElementById("listCourseSelect").value;
+
+    if (!classId) {
+        alert("Please select a course.");
+        return;
+    }
+
+    const response = await fetch(`http://localhost:3000/enrollments/${classId}`);
+    const students = await response.json();
+
+    const tbody = document.getElementById("studentsInCourseBody");
+    tbody.innerHTML = "";
+
+    if (students.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="4">No students enrolled in this course.</td>
+            </tr>
+        `;
+        return;
+    }
+
+    students.forEach(s => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+            <td>${s.name}</td>
+            <td>${s.id}</td>
+            <td>${s.phone}</td>
+            <td>${s.zip}</td>
+        `;
+        tbody.appendChild(row);
+    });
+}
+window.onload = function() {
+    loadCourses();
+    loadStudentsDropdown();
+    loadCoursesDropdown();
+    loadListCourseDropdown();
+};
+
 

@@ -7,7 +7,8 @@
 </head>
 <body>
     <nav>
-        <a href="index.html">Students</a> | <a href="courses.html">Courses</a>
+        <a href="http://localhost:53479/index.html">Students</a>
+ | <a href="http://localhost:53479/courses.html">Courses</a>
     </nav>
     <form onsubmit="addCourse(event)">
     <label>Class ID:</label>
@@ -32,6 +33,42 @@
         <!-- Rows will be inserted here -->
     </tbody>
 </table>
+<h2>Enroll Student in Course</h2>
+
+<label>Select Student:</label>
+<select id="studentSelect">
+    <option value="">-- Select Student --</option>
+</select>
+
+<label>Select Course:</label>
+<select id="courseSelect">
+    <option value="">-- Select Course --</option>
+</select>
+
+<button onclick="enrollStudent()">Enroll Student</button>
+<h2>Students in Course</h2>
+
+<label>Select Course:</label>
+<select id="listCourseSelect">
+    <option value="">-- Select Course --</option>
+</select>
+
+<button onclick="listStudentsInCourse()">List Students</button>
+
+<table border="1" cellpadding="8">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>ID</th>
+            <th>Phone</th>
+            <th>Zip</th>
+        </tr>
+    </thead>
+    <tbody id="studentsInCourseBody">
+        <!-- Rows will be inserted here -->
+    </tbody>
+</table>
+
 <script src="script.js"></script>
 </body>
 </html>
